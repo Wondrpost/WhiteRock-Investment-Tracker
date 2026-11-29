@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: `dark:` utilities apply when <html> has the `dark` class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Chart + scrollbar colors as CSS variables so Recharts SVGs switch theme instantly without a
+ * React re-render. Donut slices invert (light shades on the dark card) to stay distinguishable.
+ */
+:root {
+  color-scheme: light;
+  --wr-scrollbar: #d4d4d4;
+  --wr-chart-gap: #ffffff;
+  --wr-slice-1: #171717;
+  --wr-slice-2: #404040;
+  --wr-slice-3: #737373;
+  --wr-slice-4: #a3a3a3;
+  --wr-slice-5: #d4d4d4;
+  --wr-gain: #059669; /* emerald-600 */
+  --wr-loss: #e11d48; /* rose-600 */
+}
+
+:root.dark {
+  color-scheme: dark;
+  --wr-scrollbar: #404040;
+  --wr-chart-gap: #171717; /* neutral-900 card surface */
+  --wr-slice-1: #fafafa;
+  --wr-slice-2: #d4d4d4;
+  --wr-slice-3: #a3a3a3;
+  --wr-slice-4: #737373;
+  --wr-slice-5: #525252;
+  --wr-gain: #10b981; /* emerald-500: readable on neutral-900 */
+  --wr-loss: #f43f5e; /* rose-500 */
+}
+
+body {
+  /* Fixed-width digits everywhere so prices and P&L columns align and don't jitter on refresh. */
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* Lock page scroll while a modal <dialog> is open. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Explicit utility for numeric blocks rendered outside body inheritance (e.g. SVG text). */
+@utility num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Thin, unobtrusive scrollbar for horizontal card rails and wide tables. */
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--wr-scrollbar) transparent;
+}
